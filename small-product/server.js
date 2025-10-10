@@ -27,6 +27,57 @@ app.use(cors()); // Enable CORS for all routes
 app.use(morgan('combined')); // HTTP request logging
 app.use(express.json()); // Parse JSON bodies
 app.use(express.urlencoded({ extended: true })); // Parse URL-encoded bodies
+  
+// Home route
+app.get('/', (req, res) => {
+  res.send(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Welcome</title>
+      <style>
+        html, body {
+          height: 100%;
+          margin: 0;
+          padding: 0;
+        }
+        body {
+          min-height: 100vh;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+          font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        .container {
+          background: #fff;
+          padding: 2rem 3rem;
+          border-radius: 12px;
+          box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+          text-align: center;
+        }
+        h1 {
+          color: #6366f1;
+          font-size: 2rem;
+          margin: 0;
+        }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <h1>Welcome to our site</h1>
+      </div>
+    </body>
+    </html>
+  `);
+});
+
+// Start server
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+});
 
 // Routes Configuration (MUST come before static files to prevent conflicts)
 app.use('/', indexRoutes); // Home routes

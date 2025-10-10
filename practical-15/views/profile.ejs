@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Portal - Profile</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            background: linear-gradient(135deg, #5065DA, #9E41C5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 400px;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .logo-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+        
+        .logo-square {
+            width: 15px;
+            height: 15px;
+            margin: 2px;
+            border-radius: 2px;
+        }
+        
+        .blue { background-color: #5065DA; }
+        .green { background-color: #30B669; }
+        .yellow { background-color: #F7C257; }
+        .red { background-color: #EB5857; }
+        
+        h1 {
+            font-size: 24px;
+            color: #333;
+            margin: 0 0 10px;
+            text-align: center;
+        }
+        
+        p {
+            color: #555;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .session-info {
+            background-color: #f7f7f9;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+        }
+        
+        .info-row {
+            margin-bottom: 15px;
+        }
+        
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+        
+        .info-label {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            color: #555;
+        }
+        
+        .logout-btn {
+            display: block;
+            width: 100px;
+            margin: 0 auto;
+            padding: 10px;
+            background-color: #f44336;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            font-size: 16px;
+            transition: background-color 0.2s;
+        }
+        
+        .logout-btn:hover {
+            background-color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <div class="logo-icon">
+                <div class="logo-square blue"></div>
+                <div class="logo-square green"></div>
+                <div class="logo-square yellow"></div>
+                <div class="logo-square red"></div>
+            </div>
+            <h1>Library Portal</h1>
+            <p>Welcome back, <%= user.name %>!</p>
+        </div>
+        
+        <div class="session-info">
+            <h2 style="margin-top: 0; margin-bottom: 15px; font-size: 18px;">Session Information</h2>
+            
+            <div class="info-row">
+                <div class="info-label">Name:</div>
+                <div class="info-value"><%= user.name %></div>
+            </div>
+            
+            <div class="info-row">
+                <div class="info-label">Login Time:</div>
+                <div class="info-value"><%= user.loginTime %></div>
+            </div>
+        </div>
+        
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</body>
+</html>

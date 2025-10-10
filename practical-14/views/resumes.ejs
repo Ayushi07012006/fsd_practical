@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uploaded Resumes</title>
+    <style>
+        /* Minimalist Theme */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Main Container */
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+
+        /* Header Styles */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        /* Resume List Styles */
+        .resume-list {
+            margin-bottom: 25px;
+        }
+
+        .resume-item {
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            background-color: #fafafa;
+        }
+
+        .resume-name {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .resume-date {
+            font-size: 14px;
+            color: #777;
+        }
+
+        /* Button Styles */
+        .refresh-button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .refresh-button:hover {
+            background-color: #27ae60;
+        }
+
+        /* No Files Message */
+        .no-files {
+            text-align: center;
+            padding: 30px 0;
+            color: #777;
+        }
+
+        /* Back Link */
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Uploaded Resumes</h1>
+        </div>
+
+        <div class="resume-list">
+            <% if(files && files.length > 0) { %>
+                <% files.forEach(file => { %>
+                    <div class="resume-item">
+                        <div class="resume-name"><%= file.name %></div>
+                        <div class="resume-date">Uploaded: <%= file.uploaded %></div>
+                    </div>
+                <% }); %>
+            <% } else { %>
+                <div class="no-files">No resumes have been uploaded yet.</div>
+            <% } %>
+        </div>
+
+        <a href="/refresh" class="refresh-button">Refresh List</a>
+
+        <a href="/" class="back-link">Back to Upload</a>
+    </div>
+</body>
+</html>
